@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [6.2.1] - 2026-12-01
+
 ### Fixed
 - 编辑器所在的 Vaadin Dialog 被拖动或缩放后，"Powered by CKEditor" 徽标及其它气泡面板（链接气泡、气泡工具栏）停在旧位置，
   直到下一次输入才归位（#174）。CKEditor 只在内容 / 选区变化、祖先滚动、窗口 resize 时重新定位气泡，外部布局移动编辑区时
@@ -930,7 +932,8 @@ See the [legacy repository](https://github.com/wontlost-ltd/vaadin-ckeditor/tree
 - **MINOR** (0.x.0): New features, backward compatible
 - **PATCH** (0.0.x): Bug fixes, no API changes
 
-[Unreleased]: https://github.com/wontlost-ltd/vaadin-ckeditor/compare/v6.2.0...HEAD
+[Unreleased]: https://github.com/wontlost-ltd/vaadin-ckeditor/compare/v6.2.1...HEAD
+[6.2.1]: https://github.com/wontlost-ltd/vaadin-ckeditor/compare/v6.2.0...v6.2.1
 [6.2.0]: https://github.com/wontlost-ltd/vaadin-ckeditor/compare/v6.1.0...v6.2.0
 [6.1.0]: https://github.com/wontlost-ltd/vaadin-ckeditor/compare/v6.0.0...v6.1.0
 [6.0.0]: https://github.com/wontlost-ltd/vaadin-ckeditor/compare/v5.5.0...v6.0.0

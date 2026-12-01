@@ -477,7 +477,7 @@ export class VaadinCKEditor extends LitElement {
     private appliedPlugins: PluginConfig[] | null = null;
 
     // Version info — keep in sync with VaadinCKEditor.java VERSION constant
-    private readonly version = '6.2.0';
+    private readonly version = '6.2.1';
 
     constructor() {
         super();
