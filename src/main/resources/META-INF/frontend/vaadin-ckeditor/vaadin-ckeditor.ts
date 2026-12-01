@@ -32,6 +32,7 @@ import {
 import { shouldRefreshSourceView } from './source-editing-refresh';
 import { decideDataChange, needsContent } from './data-change-decision';
 import { replaceObserver, disposeObserver } from './observer-lifecycle';
+import { trackEditableGeometry } from './geometry-tracker';
 import { shouldRecreateEditor } from './reconnect-decision';
 import { createRefcount } from './dark-theme-refcount';
 import { isAllowedCssUrl } from './css-url-validator';
@@ -44,6 +45,7 @@ import CommentPermissionEnforcer from './comment-permission-enforcer';
 // Import sticky toolbar CSS (extracted for maintainability)
 import './sticky-toolbar.css';
 import './word-count.css';
+import './labeled-field.css';
 import { WORD_COUNT_CONTAINER_CLASS } from './word-count-reporter';
 import VaadinWordCount, { VAADIN_WORD_COUNT_PLUGIN } from './word-count-plugin';
 import { withHtmlSupportPatterns } from './html-support';
@@ -1385,6 +1387,11 @@ export class VaadinCKEditor extends LitElement {
                 this.removeEventListener('pointerdown', raise, true);
                 this.removeEventListener('focusin', raise, true);
             });
+        }
+
+        // 编辑区被外部布局移动或缩放（拖动 / 缩放 Dialog 等）时让气泡面板跟随（issue #174）
+        if (created.ui?.focusTracker) {
+            this.listenerCleanups.push(trackEditableGeometry(created));
         }
 
         const endTime = performance.now();

@@ -1,0 +1,14 @@
+/**
+ * 表单字段的浮动标签（链接、书签、图片替代文本等气泡表单里的输入框标签）——issue #175。
+ *
+ * CKEditor 给浮动标签设 `line-height: initial`，标签盒高度于是取决于实际字体的行高度量；
+ * 标签按顶边定位（上移 6px 后缩到 75%），带不透明背景，盒子越高就越往下压进输入框。
+ * 默认字体栈以 `system-ui` 开头，解析成哪款字体因系统而异，同一款字体的 `normal` 行高
+ * 在 Chromium 与 Firefox 之间也不一致；行高偏大的字体下，标签背景会盖住输入值的上半部分。
+ *
+ * 这里给标签一个与字体无关的行高，1.3 与 Segoe UI 的 `normal`（1.33）基本一致。空字段时标签
+ * 垂直居中用的是 `1lh`，会跟随同一个值。选择器比 CKEditor 的规则多一个类，不依赖样式表加载顺序。
+ */
+.ck.ck-labeled-field-view > .ck.ck-labeled-field-view__input-wrapper > .ck.ck-label.ck-label {
+    line-height: 1.3;
+}

@@ -29,6 +29,8 @@ in a real browser to catch issues that unit tests miss.
 | `config-path.spec.ts` | `/config-path` 夹具：`CKEditorConfig.set("toolbar.items", List)`、`set("toolbar.shouldNotGroupWhenFull", true)`、`set("heading.options", List<Map>)`、`set("ui.viewportOffset.top", 12)` 等点号路径在浏览器中以嵌套对象到达 CKEditor（父对象合并），工具栏与标题下拉按配置渲染 |
 | `ckeditor5-export.spec.ts` | `/ckeditor5-export` 夹具：`CustomPlugin.fromCKEditor5("Font")` 与 `CustomPlugin.of("Font", "ckeditor5")` 在生产构建中加载不在连接器静态插件表里的 `ckeditor5` 导出（工具栏出现字号 / 颜色下拉）；未知名称被跳过、编辑器照常创建 |
 | `full-page.spec.ts` | `/full-page` 夹具：`HtmlSupport.fullPageAllowRenderStylesFromHead(true)` 加载 `FullPage`，`getData()` 与服务端值保留 `<title>` / `<style>`，`<head>` 中的样式渲染到编辑区；只加 `CKEditorPlugin.FULL_PAGE` 时保留 `<head>` 但不渲染其样式 |
+| `dialog-geometry.spec.ts` | `/dialog?resizable` 夹具（Dialog 可拖动、可缩放）：聚焦编辑器后用鼠标拖动 Dialog 标题栏、拖动右侧缩放手柄，"Powered by CKEditor" 徽标仍贴在编辑区右下角（#174） |
+| `labeled-field-label.spec.ts` | `/dialog?dark&link` 夹具：用 `ascent-override` / `descent-override` 造一款 `normal` 行高约 2.1 的字体作为 CKEditor UI 字体，链接表单里浮动标签压进输入框不超过 8.5px，不盖住输入值（#175） |
 | `visual-regression.spec.ts` | Pixel-level baselines for the 4 EditorTypes + dark theme (Linux/CI only) |
 
 Each spec runs against Chromium and Firefox.

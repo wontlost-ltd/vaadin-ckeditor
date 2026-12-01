@@ -7,6 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+- 编辑器所在的 Vaadin Dialog 被拖动或缩放后，"Powered by CKEditor" 徽标及其它气泡面板（链接气泡、气泡工具栏）停在旧位置，
+  直到下一次输入才归位（#174）。CKEditor 只在内容 / 选区变化、祖先滚动、窗口 resize 时重新定位气泡，外部布局移动编辑区时
+  三者都不触发。连接器现在在编辑器聚焦期间按帧比较编辑区的边界矩形，变化时调用 `editor.ui.update()`；不限于 Dialog，
+  SplitLayout 拖动、侧边栏折叠等同样生效，失焦即停止。
+- 链接、书签等表单里输入框的浮动标签在部分浏览器 / 字体下盖住输入值的上半部分（#175）。CKEditor 给标签设 `line-height: initial`，
+  标签盒高度取决于 `system-ui` 实际解析到的字体及浏览器对 `normal` 行高的计算，行高偏大时不透明背景压进输入框。
+  连接器给标签固定 `line-height: 1.3`（`labeled-field.css`）。
+
 ### Documentation
 - User Guide「Heading options」：说明如何给标题下拉项设样式（#159 追问）。`heading(level, title, className)` 的类名落在
   下拉项的 `<button>` 上；工具栏位于 CKEditor 的 `.ck-reset_all` 之下，只写 `.style1` 时内容生效、下拉项不生效（与原生
