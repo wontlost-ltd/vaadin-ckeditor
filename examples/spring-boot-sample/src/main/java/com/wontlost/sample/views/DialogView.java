@@ -14,11 +14,15 @@ import com.wontlost.ckeditor.CKEditorConfig;
 import com.wontlost.ckeditor.CKEditorPlugin;
 import com.wontlost.ckeditor.VaadinCKEditor;
 
+import java.util.ArrayList;
+import java.util.List;
+
 /**
  * Dialog 夹具（issue #143 / #144 / #145 的 Playwright 回归）：编辑器嵌入 Vaadin Dialog，
  * 插件与工具栏沿用报告者配置——SPECIAL_CHARACTERS 不带 ESSENTIALS、FULLSCREEN、STYLE。
  * 查询参数 ?dark 强制 Lumo 暗色主题；?modeless 使用 MODELESS 模态（默认 VISUAL）；
  * ?two 在同一 Dialog 内再放一个编辑器（id ckeditor-2），验证两个宿主各自接管浮层容器。
+ * ?resizable 让 Dialog 可拖动、可缩放（issue #174）；?link 追加 Link / Bookmark 插件与工具栏按钮（issue #175）。
  *
  * <p>Dialog 页脚的「Reattach」按钮把第一个编辑器在两个槽位之间移动：Flow 的 {@code add()}
  * 在同一次往返里先 remove 再 add，前端走 disconnectedCallback → connectedCallback →
@@ -30,6 +34,8 @@ public class DialogView extends VerticalLayout implements BeforeEnterObserver {
 
     private boolean modeless;
     private boolean two;
+    private boolean resizable;
+    private boolean link;
 
     public DialogView() {
         add(new H2("Dialog"));
@@ -79,17 +85,25 @@ public class DialogView extends VerticalLayout implements BeforeEnterObserver {
         dialog.setWidth("700px");
         dialog.setHeight("600px");
         dialog.setModality(modeless ? ModalityMode.MODELESS : ModalityMode.VISUAL);
+        dialog.setDraggable(resizable);
+        dialog.setResizable(resizable);
         dialog.open();
     }
 
-    private static VaadinCKEditor newEditor(CKEditorConfig config, String id, String value) {
+    private VaadinCKEditor newEditor(CKEditorConfig config, String id, String value) {
+        List<String> toolbar = new ArrayList<>(List.of("undo", "redo", "|", "specialCharacters", "|", "fullscreen", "|",
+                "sourceEditing", "-", "bold", "italic", "|", "style", "heading"));
+        List<CKEditorPlugin> plugins = new ArrayList<>(List.of(CKEditorPlugin.ESSENTIALS, CKEditorPlugin.PARAGRAPH,
+                CKEditorPlugin.UNDO, CKEditorPlugin.BOLD, CKEditorPlugin.ITALIC, CKEditorPlugin.HEADING,
+                CKEditorPlugin.SPECIAL_CHARACTERS, CKEditorPlugin.SOURCE_EDITING,
+                CKEditorPlugin.STYLE, CKEditorPlugin.FULLSCREEN));
+        if (link) {
+            toolbar.addAll(List.of("|", "link", "bookmark"));
+            plugins.addAll(List.of(CKEditorPlugin.LINK, CKEditorPlugin.BOOKMARK));
+        }
         VaadinCKEditor editor = VaadinCKEditor.create()
-                .withToolbar("undo", "redo", "|", "specialCharacters", "|", "fullscreen", "|",
-                        "sourceEditing", "-", "bold", "italic", "|", "style", "heading")
-                .withPlugins(CKEditorPlugin.ESSENTIALS, CKEditorPlugin.PARAGRAPH, CKEditorPlugin.UNDO,
-                        CKEditorPlugin.BOLD, CKEditorPlugin.ITALIC, CKEditorPlugin.HEADING,
-                        CKEditorPlugin.SPECIAL_CHARACTERS, CKEditorPlugin.SOURCE_EDITING,
-                        CKEditorPlugin.STYLE, CKEditorPlugin.FULLSCREEN)
+                .withToolbar(toolbar.toArray(String[]::new))
+                .withPlugins(plugins.toArray(CKEditorPlugin[]::new))
                 .withConfig(config)
                 .withValue(value)
                 .withHeight("200px")
@@ -103,6 +117,8 @@ public class DialogView extends VerticalLayout implements BeforeEnterObserver {
         var params = event.getLocation().getQueryParameters().getParameters();
         modeless = params.containsKey("modeless");
         two = params.containsKey("two");
+        resizable = params.containsKey("resizable");
+        link = params.containsKey("link");
         if (params.containsKey("dark")) {
             event.getUI().getPage().executeJs("document.documentElement.setAttribute('theme', 'dark');");
         }
